@@ -9,8 +9,15 @@ repositories {
     mavenCentral()
 }
 
+// The CI agents only have Android SDK platforms and build tools from 33 up.
+ext {
+    compileSdkVersion = 33
+    buildToolsVersion = "33.0.1"
+}
+
 android {
-    compileSdkVersion 31
+    compileSdkVersion rootProject.compileSdkVersion
+    buildToolsVersion rootProject.buildToolsVersion
 
     defaultConfig {
         minSdkVersion 16
